@@ -24,8 +24,9 @@ Pattern: `https://dennehy95.github.io/Craftily-Created-Creations/<app-slug>/priv
 E-Fishcient (use this in Google Play Console):
 https://dennehy95.github.io/Craftily-Created-Creations/e-fishcient/privacy.html
 
-Dinner Time (use this in Google Play Console):
+Dinner Time (use these in Google Play Console):
 https://dennehy95.github.io/Craftily-Created-Creations/dinner-time/privacy.html
+Account deletion page: https://dennehy95.github.io/Craftily-Created-Creations/dinner-time/delete-account.html
 
 ## Enabling GitHub Pages
 
