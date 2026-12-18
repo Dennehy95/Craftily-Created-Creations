@@ -27,74 +27,70 @@
 <main>
 <p class="back"><a href="../index.html">&larr; Craftily Created Creations</a></p>
 <h1>Dinner Time Privacy Policy</h1>
-<p class="meta">Effective and last updated: 2 November 2026</p>
+<p class="meta">Effective and last updated: 18 December 2026</p>
 
-<p>Dinner Time (Android package <code>com.dinnertime.app</code>) is a pantry, recipe and shopping list app by Bryan Dennehy, trading as Craftily Created Creations, in Ireland (&ldquo;the developer&rdquo;, &ldquo;I&rdquo;). In short: <strong>in Local mode everything stays on your phone. If you sign in and share a list, that list and your basic Google account details are kept on a small server the developer runs himself, only so the list can be shared and alerts can be sent.</strong></p>
+<p>Dinner Time (Android package <code>com.dinnertime.app</code>) is a pantry, recipe and shopping list app by Bryan Dennehy, trading as Craftily Created Creations, in Ireland (&ldquo;the developer&rdquo;, &ldquo;I&rdquo;). In short: <strong>if you do not sign in, everything stays on your phone. If you sign in with Google, your lists and basic Google account details are stored with Google Firebase so they can sync between your phones and be shared with people you invite.</strong></p>
 
 <h2>Summary</h2>
 <ul>
-  <li>When you first open the app you choose <strong>Local</strong> or <strong>Online</strong>.</li>
-  <li><strong>Local mode:</strong> no account, no sign-in. Your lists are kept only on your phone and the app works offline.</li>
-  <li><strong>Online mode:</strong> you can sign in with Google. Signing in on its own does not upload a list. A list is uploaded only when you choose to share it, or when you join someone else&rsquo;s list with a join code.</li>
+  <li><strong>Without signing in:</strong> no account. Your lists are kept only on your phone and the app works offline.</li>
+  <li><strong>Signed in with Google:</strong> your lists are stored in Google Firebase (Cloud Firestore, London region) so they sync across your phones, and so you can invite other people to a list by their Google email address.</li>
   <li>Photos you add to items or recipes stay on your phone. They are never uploaded.</li>
   <li>No advertising and no analytics or crash-reporting tools.</li>
-  <li>Your data is never sold, and it is not shared with anyone except the service providers listed below that are needed to run the features you use.</li>
+  <li>Your data is never sold, and it is not shared with anyone except Google, which runs the services listed below.</li>
 </ul>
 
 <h2>Data kept on your phone</h2>
-<p>The app stores your lists, pantry items (name, category, status, aisles, fresh-for days, alert dates and times), recipes (name, instructions, ingredients, &ldquo;on the menu&rdquo;), shops, status history, the photos you choose, and app settings (Local or Online mode, theme, active list). All of this is saved in the app&rsquo;s private storage on your device. If you sign in, the session for the Dinner Time server is also stored on the phone, encrypted.</p>
+<p>The app stores your lists, pantry items (name, category, status, aisles, fresh-for days, alert dates and times), recipes (name, instructions, ingredients, &ldquo;on the menu&rdquo;), shops, status history, the photos you choose, and app settings (theme, active list). All of this is saved in the app&rsquo;s private storage on your device.</p>
 <p>Photos are picked with Android&rsquo;s photo picker, which only gives the app the photo you select. The app keeps a resized copy in its private storage. It does not access the rest of your photo library or your camera.</p>
 
-<h2>Data sent to the Dinner Time server (Online mode only)</h2>
-<p>The Dinner Time server is a small server operated by the developer himself, on his own computer in Ireland. It is reached over the internet at an HTTPS address published through Tailscale. All traffic between the app and the server is encrypted in transit (HTTPS/TLS). The server stores only:</p>
+<h2>Data stored in Google Firebase (when signed in)</h2>
+<p>Signing in uses Firebase Authentication with Google sign-in. Data is stored by Google in Cloud Firestore in the London (europe-west2) region and is encrypted in transit (HTTPS/TLS). The app stores:</p>
 <ul>
-  <li><strong>Your Google account details</strong>, when you sign in: your Google account ID, email address and name, plus when you created the account and last signed in. These come from Google&rsquo;s sign-in (through Android Credential Manager), after you pick an account. The app never sees your Google password.</li>
-  <li><strong>Sign-in sessions</strong>: a hashed session token, your phone&rsquo;s model name (for example &ldquo;Pixel 8&rdquo;) as a device label, and when the session was created, last used and expires. A session lasts 60 days and is extended when used.</li>
-  <li><strong>Shared lists</strong>, only for lists you share or join: the list&rsquo;s suggested name, its members and when they joined or left, and the list&rsquo;s pantry items, recipes, shops and status history (the same fields as above, <strong>without photos</strong>). Each change records which member made it. Join codes are stored only as a hash and expire after 24 hours.</li>
-  <li><strong>Push notification details</strong>: your phone&rsquo;s Firebase Cloud Messaging token (if you allow notifications), your push notifications on/off setting, a record of which alerts were already sent to which device, and the shared freshness alert time for the server.</li>
+  <li><strong>Your account details</strong>: a Firebase user ID, your Google email address and display name, and when your profile was created. The app never sees your Google password.</li>
+  <li><strong>Your settings</strong>: your notification preference and freshness reminder time.</li>
+  <li><strong>Your lists</strong>: each list&rsquo;s name and members, and its pantry items, recipes, shops and status history (the same fields as above, <strong>without photos</strong>). Each change records which member made it.</li>
+  <li><strong>Invites</strong>: when you invite someone, the list name, your name and email address and the invited person&rsquo;s Google email address, kept for up to 7 days or until accepted or declined.</li>
+  <li><strong>Notification tokens</strong>: if you allow notifications, your phone&rsquo;s Firebase Cloud Messaging token.</li>
 </ul>
-<p>The server also keeps short technical logs (for example &ldquo;user 12 signed in&rdquo;, using an internal number rather than your email) so the developer can fix problems. Your internet address may be used briefly, in memory, to limit repeated sign-in or join attempts; it is not saved in the database.</p>
-<p>People who share a list with you can see that list&rsquo;s contents and how many people are on it.</p>
+<p>People you share a list with can see that list&rsquo;s contents and the names and email addresses of its members.</p>
 
 <h2>Why the data is used</h2>
 <ul>
   <li>To sign you in and keep you signed in (account management).</li>
-  <li>To keep a shared list the same on everyone&rsquo;s phone (app functionality).</li>
-  <li>To send item alerts you have set up (app functionality).</li>
-  <li>To keep the service secure and working, for example limiting repeated attempts and fixing errors.</li>
+  <li>To keep your lists the same on all your phones and on the phones of people you share with (app functionality).</li>
+  <li>To show item alerts you have set up (app functionality).</li>
 </ul>
 <p>It is not used for advertising, profiling or marketing, and it is never sold.</p>
 
-<h2>Push notifications</h2>
-<p>If you are signed in and allow notifications, the app sends its Firebase Cloud Messaging token to the Dinner Time server. The server sends a notification only for item alerts on your shared lists: when a &ldquo;Got&rsquo;em&rdquo; item is past its fresh-for days, or when a custom alert you set on an item is due. The notification says &ldquo;Dinner Time&rdquo; and the item&rsquo;s name. You can turn push notifications off in the app (Profile &gt; Account &gt; Push notifications); this is saved for your account, so the server then sends you nothing on any phone. You can also turn off notifications in Android settings. Signing out removes this phone&rsquo;s token from the server.</p>
+<h2>Notifications</h2>
+<p>Item alerts (when a &ldquo;Got&rsquo;em&rdquo; item is past its fresh-for days, or a custom alert you set is due) are shown as Android notifications. You can turn them off in the app or in Android settings.</p>
 
 <h2>Permissions the app uses</h2>
 <ul>
-  <li><strong>Internet (<code>INTERNET</code>)</strong> &ndash; to sign in with Google, sync shared lists with the Dinner Time server and receive push notifications. In Local mode the app does not need it.</li>
+  <li><strong>Internet (<code>INTERNET</code>)</strong> &ndash; to sign in with Google and sync lists with Firebase. Without signing in the app does not need it.</li>
   <li><strong>Notifications (<code>POST_NOTIFICATIONS</code>)</strong> &ndash; to show item alerts. On Android 13 and later the app asks for this permission.</li>
+  <li><strong>Exact alarms (<code>SCHEDULE_EXACT_ALARM</code>) and receive boot completed (<code>RECEIVE_BOOT_COMPLETED</code>)</strong> &ndash; to fire item alerts at the time you set, including after your phone restarts.</li>
 </ul>
 <p>The app does not request access to your contacts, location, camera, microphone or files. Photos are chosen through the Android photo picker, as described above.</p>
 
 <h2>Service providers</h2>
 <ul>
-  <li><strong>Google</strong> &ndash; Sign in with Google (Android Credential Manager / Google Play services) and Firebase Cloud Messaging, which delivers push notifications to your phone. Google&rsquo;s handling of this data is covered by the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</li>
-  <li><strong>Tailscale</strong> &ndash; carries the encrypted connection between the internet and the developer&rsquo;s server.</li>
+  <li><strong>Google</strong> &ndash; Sign in with Google, Firebase Authentication, Cloud Firestore and Firebase Cloud Messaging. Google&rsquo;s handling of this data is covered by the <a href="https://policies.google.com/privacy">Google Privacy Policy</a> and <a href="https://firebase.google.com/support/privacy">Firebase privacy information</a>.</li>
 </ul>
 <p>No other third parties receive your data.</p>
 
 <h2>Export, import and backups</h2>
-<p>You can export a list to a file and import one later. This is always started by you: the file is saved to, or read from, a location you pick using Android&rsquo;s file picker, and it can include the list&rsquo;s photos. The developer never receives the file. You can also share a join code using Android&rsquo;s share menu; only the code is shared.</p>
+<p>You can export a list to a file and import one later. This is always started by you: the file is saved to, or read from, a location you pick using Android&rsquo;s file picker, and it can include the list&rsquo;s photos. The developer never receives the file.</p>
 <p>Android&rsquo;s own device backup feature (if you have it turned on in your phone settings) may include app data as part of your device backup. That is provided and controlled by Android and your Google account settings, not by this app or the developer.</p>
-<p>The developer makes regular backups of the server database so shared lists are not lost. Routine backups are rotated after about 14 days. A copy taken just before a server database upgrade may be kept longer, as a safety copy. Any copy kept off the server is encrypted.</p>
 
-<h2>Deleting your data</h2>
+<h2 id="deleting">Deleting your data</h2>
+<p>There is a dedicated page for this: <a href="delete-account.html">how to delete your Dinner Time account and data</a>. In summary:</p>
 <ul>
-  <li><strong>On your phone:</strong> you can delete items, recipes and lists in the app (deleting a list removes its items and photos from the phone). Uninstalling the app, or clearing its storage in Android Settings &gt; Apps &gt; Dinner Time &gt; Storage, removes all of its data from the phone.</li>
-  <li><strong>Sign out</strong> (Profile &gt; Account) ends the session on the server and removes this phone&rsquo;s push token.</li>
-  <li><strong>Leave this list</strong> (Profile &gt; Sharing) removes you from a shared list. You keep a private copy on your phone; the shared list stays for its other members.</li>
-  <li><strong>Delete account and server data</strong> (Profile &gt; Account) deletes your Dinner Time account from the server straight away, after you confirm. This removes your account details (Google account ID, email address and name), your push notification setting, every sign-in session, the push tokens of all your phones, and your list memberships. Any list that no one else is still a member of is deleted from the server completely, with everything in it. A list you share with people who are still members stays for them: its items, recipes, shops and history are kept, but are no longer linked to you and are attributed to an anonymous &ldquo;Deleted user&rdquo;. Lists on your phone are kept as private lists and the app switches to Local mode; you can remove them from the phone as described above. Signing in again later creates a new, empty account.</li>
-  <li><strong>If you can no longer use the app</strong>, email <a href="mailto:bryandennehy1995@gmail.com">bryandennehy1995@gmail.com</a> from your Google account&rsquo;s email address and ask for your Dinner Time account to be deleted. The developer will delete it in the same way within 30 days.</li>
-  <li>Deleted data can remain in the developer&rsquo;s server backups until those backups are removed (see &ldquo;Export, import and backups&rdquo; above).</li>
+  <li><strong>On your phone:</strong> you can delete items, recipes and lists in the app. Uninstalling the app, or clearing its storage in Android Settings &gt; Apps &gt; Dinner Time &gt; Storage, removes all of its data from the phone.</li>
+  <li><strong>Delete account</strong> in the app deletes your account and the data described above from Firebase after you confirm and sign in with Google again. Lists where you are the only member are deleted with everything in them. A list you share with people who are still members stays for them, and you are removed from it.</li>
+  <li><strong>If you can no longer use the app</strong>, email <a href="mailto:bryandennehy1995@gmail.com">bryandennehy1995@gmail.com</a> from your Google account&rsquo;s email address and ask for your Dinner Time account to be deleted. The developer will delete it within 30 days.</li>
+  <li>Google may keep deleted data in its own backups for a limited period before it is permanently removed.</li>
 </ul>
 <p>Under EU data protection law (GDPR) you can also ask for a copy of your data, ask for it to be corrected, or object to its use, by emailing the address below. You also have the right to complain to the Irish Data Protection Commission.</p>
 
